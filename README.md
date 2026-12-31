@@ -8,6 +8,9 @@ whiteboard, and check what can reach what.
 It is at the very beginning. The server starts and says that it is running,
 and that is all it does so far.
 
+- `model` defines what a home lab consists of and checks that a lab makes sense.
+- `server` is the program that you run. It does not use the model yet.
+
 ## Run it
 
 You need [Rust](https://rustup.rs). The right version is installed
