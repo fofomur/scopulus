@@ -2,16 +2,19 @@
 
 //! What a home lab consists of.
 //!
-//! A lab is a set of plain lists. Entities refer to each other by id, and
-//! [`validate`] checks the rules that the types cannot express.
+//! A lab is a set of plain lists. Entities refer to each other by id.
+//! [`validate`] checks the rules that the types cannot express, and
+//! [`warnings`] finds mistakes that a real lab can have.
 
 mod validate;
+mod warnings;
 
 use std::net::IpAddr;
 
 use ipnet::IpNet;
 
 pub use validate::{Place, Problem, validate};
+pub use warnings::warnings;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct NodeId(pub u64);

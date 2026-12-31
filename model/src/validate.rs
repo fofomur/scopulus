@@ -8,7 +8,7 @@ use crate::{
     Placement, Router, Service, ServiceId, Switch,
 };
 
-/// Something that makes a lab invalid.
+/// Something wrong with a lab.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Problem {
     pub place: Place,
@@ -27,11 +27,10 @@ pub enum Place {
     Service(ServiceId),
 }
 
-/// Checks that a lab makes sense. An empty list means that it does.
+/// Checks that a lab makes sense. An empty list means that it can be saved.
 ///
-/// A lab can be valid and still be set up wrongly, for example when two devices
-/// have the same address. Such a lab is accepted, because real labs have these
-/// mistakes too.
+/// Mistakes that a real lab can have, such as two devices with the same
+/// address, are not errors. [`warnings`](crate::warnings) finds those.
 #[must_use]
 pub fn validate(lab: &Lab) -> Vec<Problem> {
     let mut check = Check {

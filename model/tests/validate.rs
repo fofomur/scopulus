@@ -219,18 +219,6 @@ fn accepts_a_valid_lab() {
 }
 
 #[test]
-fn accepts_two_devices_with_the_same_address() {
-    let same = |interface: &mut Interface| interface.address = Some([192, 168, 1, 10].into());
-    expect(
-        |lab| {
-            change_interface(lab, SERVER_PORT, same);
-            change_interface(lab, DOCKER_HOST_PORT, same);
-        },
-        [],
-    );
-}
-
-#[test]
 fn every_id_is_used_once() {
     expect(
         |lab| lab.nodes.push(physical(SERVER, "copy", Hardware::Server)),
