@@ -1,0 +1,29 @@
+# Checked on every pull request: https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+all-features = true
+# Scopulus runs in Linux containers.
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+# Every licence here can be used in a GPLv3 project.
+# Add one only after checking that this is still true.
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "GPL-3.0-only",
+    "MIT",
+    "Unicode-3.0",
+]
+unused-allowed-license = "deny"
+
+[bans]
+wildcards = "deny"
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

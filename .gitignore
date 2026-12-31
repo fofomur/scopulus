@@ -1,0 +1,7 @@
+target/
+node_modules/
+# Secrets must never be committed.
+*.key
+*.pem
+scopulus_key
+.env
