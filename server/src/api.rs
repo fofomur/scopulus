@@ -27,7 +27,7 @@ mod tests {
 
     use super::*;
 
-    async fn get(path: &str) -> Result<(StatusCode, String), Box<dyn Error>> {
+    async fn send_get(path: &str) -> Result<(StatusCode, String), Box<dyn Error>> {
         let request = Request::get(path).body(Body::empty())?;
         let response = routes().oneshot(request).await?;
         let status = response.status();
@@ -37,14 +37,14 @@ mod tests {
 
     #[tokio::test]
     async fn health_says_ok() -> Result<(), Box<dyn Error>> {
-        let answer = get("/api/health").await?;
+        let answer = send_get("/api/health").await?;
         assert_eq!(answer, (StatusCode::OK, r#"{"status":"ok"}"#.to_owned()));
         Ok(())
     }
 
     #[tokio::test]
     async fn unknown_paths_are_not_found() -> Result<(), Box<dyn Error>> {
-        let (status, _) = get("/api/unknown").await?;
+        let (status, _) = send_get("/api/unknown").await?;
         assert_eq!(status, StatusCode::NOT_FOUND);
         Ok(())
     }
